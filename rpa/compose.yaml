@@ -1,0 +1,35 @@
+name: centrifugal-rpa
+
+services:
+  rpa:
+    image: node:26.13.1-alpine
+    working_dir: /project
+    command: ["node", "src/server.mjs"]
+    environment:
+      APP_HOST_PUCK: "${APP_HOST_PUCK:-http://host.docker.internal:5200}"
+      CENTRIFUGO_API_KEY: "${CENTRIFUGO_API_KEY:?run npm start}"
+    ports:
+      - "127.0.0.1:${RPA_PORT:-9703}:9703"
+    volumes:
+      - ./src:/project/src:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9703/common/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    stop_grace_period: 18s
+
+  centrifugo:
+    image: centrifugo/centrifugo:v6.10.5
+    command: ["centrifugo", "-c", "/centrifugo/config.json"]
+    environment:
+      CENTRIFUGO_HTTP_API_KEY: "${CENTRIFUGO_API_KEY:?run npm start}"
+    ports:
+      - "127.0.0.1:${CENTRIFUGO_PORT:-9803}:8000"
+    volumes:
+      - ./centrifugo.json:/centrifugo/config.json:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8001/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 10

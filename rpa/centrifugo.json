@@ -1,0 +1,59 @@
+{
+  "http_server": {
+    "internal_port": "8001"
+  },
+  "health": {
+    "enabled": true
+  },
+  "usage_stats": {
+    "disabled": true
+  },
+  "websocket": {
+    "message_size_limit": 1048576,
+    "write_timeout": "5s"
+  },
+  "http_api": {
+    "max_request_body_size": 53477376
+  },
+  "log": {
+    "level": "warn"
+  },
+  "client": {
+    "ping_interval": "5s",
+    "pong_timeout": "3s",
+    "concurrency": 8,
+    "queue_max_size": 53477376,
+    "proxy": {
+      "connect": {
+        "enabled": true,
+        "endpoint": "http://rpa:9704/connect",
+        "timeout": "12s"
+      },
+      "refresh": {
+        "enabled": true,
+        "endpoint": "http://rpa:9704/refresh",
+        "timeout": "2s"
+      }
+    }
+  },
+  "rpc": {
+    "proxy": {
+      "endpoint": "http://rpa:9704/rpc",
+      "timeout": "14s"
+    },
+    "without_namespace": {
+      "proxy_enabled": true
+    }
+  },
+  "channel": {
+    "namespaces": [
+      {
+        "name": "rpa-online",
+        "presence": true
+      },
+      {
+        "name": "rpa-task"
+      }
+    ]
+  }
+}

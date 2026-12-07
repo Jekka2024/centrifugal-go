@@ -1,0 +1,16 @@
+{
+  "name": "centrifugal-rpa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node --test test/rpa.e2e.test.mjs"
+  },
+  "dependencies": {
+    "centrifuge": "5.8.0"
+  }
+}
